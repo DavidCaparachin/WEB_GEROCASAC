@@ -3,7 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <link rel="icon" type="image/webp" href="./src/img/logo_nav_geroca.webp" />
+    <meta
+      name="description"
+      content="Conoce a GEROCASAC: asesoría técnica, soluciones en llantas y cobertura para vehículos y operaciones en todo el Perú."
+    />
+    <title>Sobre nosotros | GEROCASAC</title>
+    <link rel="icon" type="image/webp" href="./src/img/logo_nav_geroca.webp" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -38,98 +43,177 @@
     </header>
 
     <main class="page-about">
-      <section class="about-hero">
+      <section class="about-hero" aria-labelledby="about-title">
+        <div class="about-hero-glow" aria-hidden="true"></div>
         <div class="container about-hero-inner">
-          <p class="label">Ingeniería Automotriz</p>
-          <h1>
-            Más que llantas,<br />
-            somos tu seguridad<br />
-            en cada kilómetro.
-          </h1>
-          <p class="lead">
-            En GEROCASAC combinamos tecnología, respaldo y experiencia.
-          </p>
-          <a class="btn btn-primary" href="./productos.html">Nuestros productos</a>
+          <div class="about-hero-copy">
+            <p class="about-kicker"><span>GEROCASAC</span> Ingeniería automotriz</p>
+            <h1 id="about-title">
+              No vendemos solo llantas.
+              <span>Movemos confianza.</span>
+            </h1>
+            <p class="lead">
+              Conectamos cada vehículo con la solución correcta mediante
+              asesoría técnica, productos confiables y respaldo en cada ruta.
+            </p>
+            <div class="about-hero-actions">
+              <a class="btn btn-primary" href="./productos.html">Explorar soluciones</a>
+              <a
+                class="about-text-link"
+                href="https://wa.me/51920453610?text=Hola%20GEROCASAC,%20necesito%20asesor%C3%ADa%20para%20elegir%20llantas."
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Hablar con un asesor <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="about-proof-grid" aria-label="Nuestro respaldo">
+            <article>
+              <span class="proof-number">01</span>
+              <div><strong>Cobertura nacional</strong><small>Atención para todo el Perú</small></div>
+            </article>
+            <article>
+              <span class="proof-number">02</span>
+              <div><strong>Criterio técnico</strong><small>Una recomendación para cada uso</small></div>
+            </article>
+            <article>
+              <span class="proof-number">03</span>
+              <div><strong>Portafolio completo</strong><small>9 líneas especializadas</small></div>
+            </article>
+          </div>
         </div>
       </section>
 
-      <section class="about-story">
-        <div class="container about-story-grid">
-          <div class="story-visual" aria-hidden="true"></div>
-          <article class="story-copy">
-            <h2>Nuestra Historia</h2>
+      <section class="about-story" aria-labelledby="story-title">
+        <div class="container">
+          <header class="about-section-head">
+            <p class="about-kicker about-kicker-dark">Origen y propósito</p>
+            <h2 id="story-title">Entendemos la ruta antes de recomendar la llanta.</h2>
             <p>
-              GEROCASAC nació con la visión de transformar el mercado
-              automotriz en el Perú. Desde el inicio, nos enfocamos en brindar
-              productos de alto rendimiento y asesoría técnica con estándares
-              internacionales.
+              En GEROCASAC creemos que una buena elección empieza por escuchar:
+              qué vehículo conduces, dónde trabajas y qué rendimiento necesitas.
             </p>
-            <p>
-              Nuestra trayectoria no se mide solo en años, sino en miles de
-              clientes que confían en nosotros para mantener sus vehículos
-              seguros y listos para recorrer cualquier destino.
-            </p>
-          </article>
+          </header>
+
+          <div class="about-story-grid">
+            <figure class="story-visual">
+              <img
+                src="./src/img/carrucel/carrucel_2.webp"
+                alt="Soluciones GEROCASAC para vehículos de transporte, industria y agricultura"
+              />
+              <figcaption>
+                <span>Soluciones que trabajan contigo</span>
+                <strong>De la ciudad a la operación más exigente.</strong>
+              </figcaption>
+            </figure>
+
+            <article class="story-copy">
+              <p class="story-quote">
+                “Cada aplicación es distinta. Por eso nuestra asesoría también lo es.”
+              </p>
+              <p>
+                Seleccionamos alternativas según el tipo de vehículo, la carga,
+                el terreno y la frecuencia de uso. Así ayudamos a equilibrar
+                seguridad, desempeño y economía en cada decisión.
+              </p>
+
+              <ol class="story-steps">
+                <li><span>01</span><div><strong>Escuchamos</strong><small>Conocemos tu vehículo y operación.</small></div></li>
+                <li><span>02</span><div><strong>Recomendamos</strong><small>Comparamos medidas, aplicación y rendimiento.</small></div></li>
+                <li><span>03</span><div><strong>Acompañamos</strong><small>Seguimos cerca después de tu compra.</small></div></li>
+              </ol>
+            </article>
+          </div>
         </div>
       </section>
 
-      <section class="about-values">
-        <div class="container values-grid">
-          <article class="value-card mission">
-            <p class="label">Nuestros pilares</p>
-            <h3>Nuestra Misión</h3>
-            <p>
-              Brindar soluciones automotrices de alta calidad en todo el país,
-              garantizando seguridad y rendimiento en cada ruta.
-            </p>
-            <p class="check">Garantía de Economía</p>
-          </article>
-          <article class="value-card culture">
-            <h3>Nuestra Cultura</h3>
-            <p>
-              Pasión por servir con datos técnicos, rapidez y acompañamiento
-              constante.
-            </p>
-          </article>
-          <article class="value-card mini">
-            <h4>Confianza</h4>
-            <p>Relaciones transparentes con cada cliente y aliado.</p>
-          </article>
-          <article class="value-card mini">
-            <h4>Calidad</h4>
-            <p>Marcas premium probadas para ruta urbana y pesada.</p>
-          </article>
-          <article class="value-card mini">
-            <h4>Compromiso</h4>
-            <p>Respuesta oportuna y soporte post-venta real.</p>
-          </article>
+      <section class="about-values" aria-labelledby="values-title">
+        <div class="container">
+          <header class="about-section-head about-section-head-compact">
+            <p class="about-kicker about-kicker-dark">Lo que nos mueve</p>
+            <h2 id="values-title">Una forma de trabajar que se siente en el camino.</h2>
+          </header>
+
+          <div class="values-grid">
+            <article class="value-card mission">
+              <span class="value-index">Nuestro propósito</span>
+              <h3>Que cada vehículo avance con la solución adecuada.</h3>
+              <p>
+                Brindamos soluciones automotrices confiables para proteger tu
+                recorrido y sostener el rendimiento de tu operación.
+              </p>
+              <a href="./productos.html">Conoce nuestro portafolio <span aria-hidden="true">→</span></a>
+            </article>
+
+            <article class="value-card value-card-detail">
+              <span class="value-index">01</span>
+              <h3>Seguridad primero</h3>
+              <p>La medida, la aplicación y el desempeño correcto guían cada recomendación.</p>
+            </article>
+
+            <article class="value-card value-card-detail">
+              <span class="value-index">02</span>
+              <h3>Trato transparente</h3>
+              <p>Explicamos las opciones con claridad para que elijas con confianza.</p>
+            </article>
+
+            <article class="value-card value-card-detail value-card-accent">
+              <span class="value-index">03</span>
+              <h3>Compromiso real</h3>
+              <p>Respondemos con agilidad y permanecemos cerca cuando nos necesitas.</p>
+            </article>
+          </div>
         </div>
       </section>
 
-      <section class="about-coverage">
+      <section class="about-coverage" aria-labelledby="coverage-title">
         <div class="container coverage-grid">
-          <article>
-            <h3>Cobertura Nacional</h3>
+          <article class="coverage-copy">
+            <p class="about-kicker">Cobertura nacional</p>
+            <h2 id="coverage-title">Donde esté tu operación, estamos cerca.</h2>
             <p>
-              Llegamos a todo el Perú con asesoría remota, despacho seguro y
-              tiempos de entrega optimizados.
+              Atendemos requerimientos en todo el Perú con orientación remota,
+              coordinación de despacho y seguimiento comercial.
             </p>
-            <ul>
-              <li>Envíos a todo el país</li>
-              <li>Garantía total</li>
-            </ul>
+            <div class="coverage-tags" aria-label="Servicios de cobertura">
+              <span>Asesoría especializada</span>
+              <span>Despacho coordinado</span>
+              <span>Atención postventa</span>
+            </div>
+            <a class="coverage-link" href="./contactos.html">Consultar cobertura <span aria-hidden="true">→</span></a>
           </article>
-          <div class="coverage-map"></div>
+
+          <figure class="coverage-map">
+            <img
+              src="./src/img/delivery-profesional.webp"
+              alt="Camión de distribución recorriendo una carretera de los Andes peruanos"
+            />
+            <figcaption>
+              <span>Red de atención</span>
+              <strong>Todo el Perú</strong>
+            </figcaption>
+          </figure>
         </div>
       </section>
 
       <section class="about-cta">
         <div class="container cta-box">
-          <h3>¿Buscas el neumático ideal para tu vehículo?</h3>
-          <p>Nuestro equipo técnico te asesora para encontrar la mejor opción.</p>
-          <a class="btn btn-danger" href="./contactos.html">
-            Contáctanos para una asesoría experta
-          </a>
+          <div class="cta-copy">
+            <p class="about-kicker">Tu próxima ruta empieza aquí</p>
+            <h2>Conversemos sobre lo que tu vehículo necesita.</h2>
+            <p>Nuestro equipo te ayuda a elegir una solución segura y eficiente.</p>
+          </div>
+          <div class="cta-actions">
+            <a
+              class="btn btn-danger"
+              href="https://wa.me/51920453610?text=Hola%20GEROCASAC,%20quiero%20cotizar%20llantas."
+              target="_blank"
+              rel="noopener noreferrer"
+            >Cotizar por WhatsApp</a>
+            <a class="cta-secondary" href="./contactos.html">Ver canales de contacto</a>
+          </div>
         </div>
       </section>
     </main>
@@ -164,7 +248,7 @@
           <div class="socials">
             <a
               class="social-link social-facebook"
-              href="https://www.facebook.com/GerocaLlantas?comment_id=Y29tbWVudDoxMjIxMzc3NjI5MTcwODM0NjBfOTQwMzMxMzQ1NjU3MDA4GerocaLlantas?comment_id=Y29tbWVudDoxMjIxMzc3NjI5MTcwODM0NjBfOTQwMzMxMzQ1NjU3MDA4"
+              href="https://www.facebook.com/profile.php?id=61590376028859"
               aria-label="Facebook"
               target="_blank"
               rel="noopener noreferrer"
@@ -175,7 +259,7 @@
             </a>
             <a
               class="social-link social-instagram"
-              href="https://www.instagram.com/"
+              href="https://www.instagram.com/gerocasac/"
               aria-label="Instagram"
               target="_blank"
               rel="noopener noreferrer"

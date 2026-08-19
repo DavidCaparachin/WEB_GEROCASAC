@@ -10,12 +10,16 @@ const pageLinks = {
 
 const productTypeAliases = {
   agricola: "agricola",
+  retroexcavadora: "retroexcavadora-minicargador",
+  minicargador: "retroexcavadora-minicargador",
+  "retroexcavadora-minicargador": "retroexcavadora-minicargador",
   forestales: "forestales",
   montacarga: "montacarga",
   "camion-trailer": "camion-trailer",
   camiontrailer: "camion-trailer",
   volquetes: "volquetes",
   "volquetes-linea-tbr-otr": "volquetes",
+  motoniveladora: "motoniveladora",
   cargador: "cargador-frontal",
   "cargador-frontal": "cargador-frontal",
   cargadorfrontal: "cargador-frontal",
