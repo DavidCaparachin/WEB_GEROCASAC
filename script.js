@@ -310,6 +310,272 @@ const setupHomeHeroCarousel = () => {
   resetAutoplay();
 };
 
+const setupQuoteLanding = () => {
+  const form = document.getElementById("quote-lead-form");
+  if (!form) return;
+
+  const submitButton = document.getElementById("quote-submit");
+  const submitLabel = submitButton?.querySelector(".quote-submit-label");
+  const status = document.getElementById("quote-form-status");
+  const campaignFields = [
+    "utm_source",
+    "utm_medium",
+    "utm_campaign",
+    "utm_content",
+    "utm_term",
+  ];
+  const params = new URLSearchParams(window.location.search);
+  let isSubmitting = false;
+
+  campaignFields.forEach((fieldName) => {
+    const field = form.elements.namedItem(fieldName);
+    if (!(field instanceof HTMLInputElement)) return;
+
+    const origin = form.elements.namedItem("origen")?.value || "";
+    const fallback =
+      fieldName === "utm_source"
+        ? origin.toLowerCase() === "facebook"
+          ? "facebook"
+          : "directo"
+        : "";
+    field.value = (params.get(fieldName) || fallback).trim().slice(0, 160);
+  });
+
+  const landingUrl = form.elements.namedItem("landing_url");
+  if (landingUrl instanceof HTMLInputElement) {
+    landingUrl.value = window.location.href.slice(0, 500);
+  }
+
+  const getFieldGroup = (fieldName) =>
+    form.querySelector(`[data-field="${fieldName}"]`);
+
+  const setFieldError = (fieldName, message) => {
+    const group = getFieldGroup(fieldName);
+    if (!group) return;
+
+    const error = group.querySelector(".quote-field-error");
+    const controls = group.querySelectorAll("input, select");
+
+    group.classList.toggle("is-invalid", Boolean(message));
+    controls.forEach((control) => {
+      control.setAttribute("aria-invalid", message ? "true" : "false");
+    });
+    if (error) error.textContent = message;
+  };
+
+  const cleanText = (value) => value.trim().replace(/\s+/g, " ");
+
+  const getLocalPhone = (value) => {
+    let digits = value.replace(/\D/g, "");
+    if (digits.length === 11 && digits.startsWith("51")) digits = digits.slice(2);
+    return /^9\d{8}$/.test(digits) ? digits : "";
+  };
+
+  const validateField = (fieldName) => {
+    if (fieldName === "nombre") {
+      const name = cleanText(form.elements.namedItem("nombre")?.value || "");
+      const message = name.length >= 2 ? "" : "Ingresa tu nombre completo.";
+      setFieldError(fieldName, message);
+      return !message;
+    }
+
+    if (fieldName === "celular") {
+      const phone = form.elements.namedItem("celular")?.value || "";
+      const message = getLocalPhone(phone)
+        ? ""
+        : "Ingresa un celular peruano válido de 9 dígitos.";
+      setFieldError(fieldName, message);
+      return !message;
+    }
+
+    if (fieldName === "ciudad") {
+      const city = cleanText(form.elements.namedItem("ciudad")?.value || "");
+      const message = city.length >= 2 ? "" : "Indica la ciudad donde te encuentras.";
+      setFieldError(fieldName, message);
+      return !message;
+    }
+
+    if (fieldName === "marca_interes") {
+      const brand = form.elements.namedItem("marca_interes")?.value || "";
+      const message = brand ? "" : "Selecciona una marca o indica que no tienes preferencia.";
+      setFieldError(fieldName, message);
+      return !message;
+    }
+
+    if (fieldName === "acepta_promociones") {
+      const choice = form.querySelector('input[name="acepta_promociones"]:checked');
+      const message = choice ? "" : "Elige Sí o No para continuar.";
+      setFieldError(fieldName, message);
+      return !message;
+    }
+
+    if (fieldName === "autoriza_cotizacion") {
+      const consent = form.elements.namedItem("autoriza_cotizacion");
+      const isChecked = consent instanceof HTMLInputElement && consent.checked;
+      const message = isChecked
+        ? ""
+        : "Necesitamos tu autorización para guardar y atender la solicitud.";
+      setFieldError(fieldName, message);
+      return !message;
+    }
+
+    return true;
+  };
+
+  const validationOrder = [
+    "nombre",
+    "celular",
+    "ciudad",
+    "marca_interes",
+    "acepta_promociones",
+    "autoriza_cotizacion",
+  ];
+
+  form.querySelectorAll("input, select").forEach((control) => {
+    const eventName = control.matches('input[type="radio"], input[type="checkbox"], select')
+      ? "change"
+      : "input";
+
+    control.addEventListener(eventName, () => {
+      if (control.name && validationOrder.includes(control.name)) {
+        validateField(control.name);
+      }
+      if (status) {
+        status.className = "quote-form-status";
+        status.textContent = "";
+      }
+    });
+
+    if (control.matches('input[type="text"], input[type="tel"]')) {
+      control.addEventListener("blur", () => validateField(control.name));
+    }
+  });
+
+  const setSubmitting = (submitting) => {
+    isSubmitting = submitting;
+    if (!submitButton) return;
+
+    submitButton.disabled = submitting;
+    submitButton.classList.toggle("is-loading", submitting);
+    submitButton.setAttribute("aria-busy", submitting ? "true" : "false");
+    if (submitLabel) {
+      submitLabel.textContent = submitting
+        ? "Guardando tu solicitud..."
+        : "Guardar y continuar por WhatsApp";
+    }
+  };
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (isSubmitting) return;
+
+    const results = validationOrder.map((fieldName) => ({
+      fieldName,
+      valid: validateField(fieldName),
+    }));
+    const firstInvalid = results.find((result) => !result.valid);
+
+    if (firstInvalid) {
+      const group = getFieldGroup(firstInvalid.fieldName);
+      const control = group?.querySelector("input, select");
+      control?.focus();
+      if (status) {
+        status.className = "quote-form-status is-error";
+        status.textContent = "Revisa los campos marcados antes de continuar.";
+      }
+      return;
+    }
+
+    const name = cleanText(form.elements.namedItem("nombre").value);
+    const phone = getLocalPhone(form.elements.namedItem("celular").value);
+    const city = cleanText(form.elements.namedItem("ciudad").value);
+    const brand = form.elements.namedItem("marca_interes").value;
+    const formData = new FormData(form);
+
+    formData.set("nombre", name);
+    formData.set("celular", `+51 ${phone}`);
+    formData.set("ciudad", city);
+
+    const whatsappMessage = [
+      "Hola GEROCASAC, completé el formulario de precotización de llantas.",
+      "",
+      `Nombre: ${name}`,
+      `Celular: +51 ${phone}`,
+      `Ciudad: ${city}`,
+      `Marca de interés: ${brand}`,
+      "",
+      "Deseo continuar con mi cotización.",
+    ].join("\n");
+    const whatsappUrl = `https://wa.me/51920453610?text=${encodeURIComponent(whatsappMessage)}`;
+
+    setSubmitting(true);
+    if (status) {
+      status.className = "quote-form-status";
+      status.textContent = "";
+    }
+
+    try {
+      const response = await fetch("/", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          Accept: "text/html",
+        },
+        body: new URLSearchParams(formData).toString(),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Netlify Forms respondió con estado ${response.status}`);
+      }
+
+      if (status) {
+        status.className = "quote-form-status is-success";
+        status.textContent = "Solicitud guardada. Abriendo WhatsApp...";
+      }
+
+      window.setTimeout(() => {
+        window.location.assign(whatsappUrl);
+      }, 500);
+    } catch (error) {
+      console.error("No se pudo guardar la precotización:", error);
+      setSubmitting(false);
+      if (status) {
+        status.className = "quote-form-status is-error";
+        status.textContent =
+          "No pudimos guardar tus datos. Revisa tu conexión e inténtalo nuevamente.";
+      }
+    }
+  });
+};
+
+const setupInfoLanding = () => {
+  if (page !== "landing-llantas" || !("IntersectionObserver" in window)) return;
+
+  const revealItems = Array.from(document.querySelectorAll(".info-reveal"));
+  if (!revealItems.length) return;
+
+  document.body.classList.add("info-motion-ready");
+  revealItems.forEach((item, index) => {
+    item.style.transitionDelay = `${(index % 4) * 55}ms`;
+  });
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      });
+    },
+    {
+      rootMargin: "0px 0px -8% 0px",
+      threshold: 0.1,
+    }
+  );
+
+  revealItems.forEach((item) => observer.observe(item));
+};
+
 const currentHref = pageLinks[page];
 
 if (currentHref) {
@@ -417,4 +683,6 @@ if (page === "productos") {
 
 setupSocialPointerEffect();
 setupHomeHeroCarousel();
+setupQuoteLanding();
+setupInfoLanding();
 

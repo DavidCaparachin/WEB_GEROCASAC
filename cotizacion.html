@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Solicita una precotización de llantas con GEROCASAC y continúa la atención personalizada por WhatsApp."
+    />
+    <meta name="robots" content="noindex, follow" />
+    <title>Cotiza tus llantas | GEROCASAC</title>
+    <link rel="icon" type="image/webp" href="./src/img/logo_nav_geroca.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css?v=20260823-quote2" />
+  </head>
+  <body class="quote-page" data-page="cotizacion">
+    <header class="quote-topbar">
+      <div class="quote-topbar-inner">
+        <a class="quote-brand" href="./index.html" aria-label="GEROCASAC, volver al inicio">
+          <img src="./src/img/logo_geroca.webp" alt="GEROCASAC" />
+        </a>
+
+        <div class="quote-security" aria-label="Proceso seguro y confidencial">
+          <span class="quote-security-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 3 5.5 5.7v5.8c0 4.2 2.6 7.8 6.5 9.5 3.9-1.7 6.5-5.3 6.5-9.5V5.7L12 3Z"></path>
+              <path d="m9.2 12 1.9 1.9 3.9-4"></path>
+            </svg>
+          </span>
+          <span>
+            <strong>Cotización segura</strong>
+            <small>Tus datos están protegidos</small>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <main class="quote-main">
+      <section class="quote-shell" aria-labelledby="quote-title">
+        <article class="quote-visual">
+          <img
+            class="quote-visual-image"
+            src="./src/img/historia_marca.webp"
+            alt="Vehículo y llanta de alto rendimiento GEROCASAC"
+            fetchpriority="high"
+          />
+          <div class="quote-visual-shade" aria-hidden="true"></div>
+          <div class="quote-visual-accent" aria-hidden="true"></div>
+
+          <div class="quote-visual-content">
+            <p class="quote-eyebrow"><span></span> GEROCASAC · COBERTURA NACIONAL</p>
+            <h1 id="quote-title">
+              Cotiza tus llantas.
+              <span>Nosotros hacemos el resto.</span>
+            </h1>
+            <p class="quote-intro">
+              Déjanos tus datos y un asesor continuará contigo por WhatsApp para
+              ayudarte a elegir la opción correcta.
+            </p>
+
+            <div class="quote-trust-list" aria-label="Beneficios del servicio">
+              <article>
+                <span aria-hidden="true">01</span>
+                <div>
+                  <strong>Cobertura nacional</strong>
+                  <small>Atención en todo el Perú</small>
+                </div>
+              </article>
+              <article>
+                <span aria-hidden="true">02</span>
+                <div>
+                  <strong>Asesoría personalizada</strong>
+                  <small>Una recomendación para tu necesidad</small>
+                </div>
+              </article>
+              <article>
+                <span aria-hidden="true">03</span>
+                <div>
+                  <strong>Datos protegidos</strong>
+                  <small>Uso responsable de tu información</small>
+                </div>
+              </article>
+            </div>
+          </div>
+        </article>
+
+        <section class="quote-form-panel" aria-labelledby="quote-form-title">
+          <header class="quote-form-heading">
+            <p class="quote-step">PRECOTIZACIÓN · 1 MINUTO</p>
+            <h2 id="quote-form-title">Cuéntanos cómo contactarte</h2>
+            <p>Completa los datos y continúa tu cotización directamente por WhatsApp.</p>
+          </header>
+
+          <form
+            class="quote-lead-form"
+            id="quote-lead-form"
+            name="cotizacion-llantas"
+            method="POST"
+            data-netlify="true"
+            data-netlify-honeypot="bot-field"
+            novalidate
+          >
+            <input type="hidden" name="form-name" value="cotizacion-llantas" />
+            <input type="hidden" name="origen" value="Facebook" />
+            <input type="hidden" name="pagina_origen" value="precotizacion-facebook" />
+            <input type="hidden" name="utm_source" value="" />
+            <input type="hidden" name="utm_medium" value="" />
+            <input type="hidden" name="utm_campaign" value="" />
+            <input type="hidden" name="utm_content" value="" />
+            <input type="hidden" name="utm_term" value="" />
+            <input type="hidden" name="landing_url" value="" />
+
+            <p class="quote-honeypot" aria-hidden="true">
+              <label>
+                No completar este campo:
+                <input name="bot-field" tabindex="-1" autocomplete="off" />
+              </label>
+            </p>
+
+            <div class="quote-form-grid">
+              <div class="quote-field" data-field="nombre">
+                <label for="quote-name">Nombre completo <span aria-hidden="true">*</span></label>
+                <div class="quote-control">
+                  <span class="quote-control-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <circle cx="12" cy="8" r="3.5"></circle>
+                      <path d="M5.5 20c.5-4 2.8-6 6.5-6s6 2 6.5 6"></path>
+                    </svg>
+                  </span>
+                  <input
+                    id="quote-name"
+                    name="nombre"
+                    type="text"
+                    minlength="2"
+                    maxlength="80"
+                    autocomplete="name"
+                    placeholder="Ej. Carlos Mendoza"
+                    aria-describedby="quote-name-error"
+                    required
+                  />
+                </div>
+                <small class="quote-field-error" id="quote-name-error" aria-live="polite"></small>
+              </div>
+
+              <div class="quote-field" data-field="celular">
+                <label for="quote-phone">Número de celular <span aria-hidden="true">*</span></label>
+                <div class="quote-control quote-phone-control">
+                  <span class="quote-phone-prefix" aria-hidden="true">+51</span>
+                  <input
+                    id="quote-phone"
+                    name="celular"
+                    type="tel"
+                    inputmode="numeric"
+                    maxlength="15"
+                    autocomplete="tel"
+                    placeholder="987 654 321"
+                    aria-describedby="quote-phone-error"
+                    required
+                  />
+                </div>
+                <small class="quote-field-error" id="quote-phone-error" aria-live="polite"></small>
+              </div>
+
+              <div class="quote-field" data-field="ciudad">
+                <label for="quote-city">Ciudad <span aria-hidden="true">*</span></label>
+                <div class="quote-control">
+                  <span class="quote-control-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"></path>
+                      <circle cx="12" cy="10" r="2.2"></circle>
+                    </svg>
+                  </span>
+                  <input
+                    id="quote-city"
+                    name="ciudad"
+                    type="text"
+                    minlength="2"
+                    maxlength="60"
+                    autocomplete="address-level2"
+                    placeholder="Ej. Lima"
+                    aria-describedby="quote-city-error"
+                    required
+                  />
+                </div>
+                <small class="quote-field-error" id="quote-city-error" aria-live="polite"></small>
+              </div>
+
+              <div class="quote-field" data-field="marca_interes">
+                <label for="quote-brand">Marca de interés <span aria-hidden="true">*</span></label>
+                <div class="quote-control quote-select-control">
+                  <span class="quote-control-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <circle cx="8" cy="15" r="4"></circle>
+                      <circle cx="17" cy="15" r="2.7"></circle>
+                      <path d="M4 15V9h11l4 3v3"></path>
+                    </svg>
+                  </span>
+                  <select
+                    id="quote-brand"
+                    name="marca_interes"
+                    aria-describedby="quote-brand-error"
+                    required
+                  >
+                    <option value="">Selecciona una opción</option>
+                    <option value="No tengo preferencia">No tengo preferencia</option>
+                    <option value="Aeolus">Aeolus</option>
+                    <option value="BKT">BKT</option>
+                    <option value="Boto">Boto</option>
+                    <option value="Continental">Continental</option>
+                    <option value="Dunlop">Dunlop</option>
+                    <option value="Galaxy">Galaxy</option>
+                    <option value="Goodyear">Goodyear</option>
+                    <option value="Hifly">Hifly</option>
+                    <option value="Jinyu">Jinyu</option>
+                    <option value="JK Tyre">JK Tyre</option>
+                    <option value="Kumho">Kumho</option>
+                    <option value="Linglong">Linglong</option>
+                    <option value="Maxxis">Maxxis</option>
+                    <option value="Nexen">Nexen</option>
+                    <option value="Ovation">Ovation</option>
+                    <option value="Pirelli">Pirelli</option>
+                    <option value="Techking">Techking</option>
+                    <option value="Triangle">Triangle</option>
+                    <option value="Westlake">Westlake</option>
+                    <option value="Yokohama">Yokohama</option>
+                  </select>
+                </div>
+                <small class="quote-field-error" id="quote-brand-error" aria-live="polite"></small>
+              </div>
+            </div>
+
+            <fieldset class="quote-promo-field" data-field="acepta_promociones">
+              <legend>¿Deseas recibir promociones y novedades? <span aria-hidden="true">*</span></legend>
+              <div class="quote-radio-group">
+                <label class="quote-radio-option">
+                  <input
+                    type="radio"
+                    name="acepta_promociones"
+                    value="Sí"
+                    aria-describedby="quote-promo-error"
+                    required
+                  />
+                  <span aria-hidden="true"></span>
+                  Sí, deseo recibirlas
+                </label>
+                <label class="quote-radio-option">
+                  <input
+                    type="radio"
+                    name="acepta_promociones"
+                    value="No"
+                    aria-describedby="quote-promo-error"
+                    required
+                  />
+                  <span aria-hidden="true"></span>
+                  No, continuar sin promociones
+                </label>
+              </div>
+              <small class="quote-field-error" id="quote-promo-error" aria-live="polite"></small>
+            </fieldset>
+
+            <div class="quote-consent-field" data-field="autoriza_cotizacion">
+              <label class="quote-checkbox">
+                <input
+                  id="quote-consent"
+                  name="autoriza_cotizacion"
+                  type="checkbox"
+                  value="Sí"
+                  aria-describedby="quote-consent-error"
+                  required
+                />
+                <span class="quote-checkbox-box" aria-hidden="true">
+                  <svg viewBox="0 0 16 16"><path d="m3.3 8.2 2.8 2.7 6.4-6.2"></path></svg>
+                </span>
+                <span>
+                  Autorizo a GEROCASAC a usar mis datos para atender esta solicitud.
+                  He leído la
+                  <a href="./privacidad.html" target="_blank" rel="noopener noreferrer">Política de privacidad</a>.
+                </span>
+              </label>
+              <small class="quote-field-error" id="quote-consent-error" aria-live="polite"></small>
+            </div>
+
+            <button class="quote-submit" id="quote-submit" type="submit">
+              <span class="quote-submit-label">Guardar y continuar por WhatsApp</span>
+              <span class="quote-submit-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M5 12h13"></path>
+                  <path d="m14 7 5 5-5 5"></path>
+                </svg>
+              </span>
+            </button>
+
+            <div class="quote-form-status" id="quote-form-status" role="status" aria-live="polite"></div>
+
+            <p class="quote-submit-note">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="5" y="10" width="14" height="10" rx="2"></rect>
+                <path d="M8 10V8a4 4 0 0 1 8 0v2"></path>
+              </svg>
+              Guardaremos tu solicitud antes de abrir WhatsApp.
+            </p>
+          </form>
+        </section>
+      </section>
+    </main>
+
+    <footer class="quote-footer">
+      <p>© 2026 GEROCASAC</p>
+      <div>
+        <a href="./privacidad.html">Privacidad y términos</a>
+        <span aria-hidden="true">·</span>
+        <a href="mailto:comercial@gerocasac.com">comercial@gerocasac.com</a>
+      </div>
+    </footer>
+
+    <script src="./script.js?v=20260823-quote2"></script>
+  </body>
+</html>
